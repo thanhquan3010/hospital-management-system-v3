@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; background: #f0f2f5; }
+        .container { max-width: 600px; margin: 30px auto; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+        .header { background: linear-gradient(135deg, #1677ff, #4096ff); color: #fff; padding: 30px; text-align: center; }
+        .header h1 { margin: 0; font-size: 22px; }
+        .header p { margin: 8px 0 0; opacity: 0.9; font-size: 14px; }
+        .body { padding: 30px; }
+        .info-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+        .info-label { color: #8c8c8c; font-size: 13px; }
+        .info-value { color: #262626; font-weight: 600; font-size: 14px; }
+        .section-title { color: #1677ff; font-size: 15px; font-weight: 600; margin: 24px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e6f4ff; }
+        .footer { background: #fafafa; padding: 20px 30px; text-align: center; color: #8c8c8c; font-size: 12px; border-top: 1px solid #f0f0f0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 Medical Prescription</h1>
+            <p>Hospital Management System</p>
+        </div>
+        <div class="body">
+            <div class="info-row">
+                <span class="info-label">Patient</span>
+                <span class="info-value" th:text="${patientName}">Patient Name</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Doctor</span>
+                <span class="info-value" th:text="${doctorName}">Dr. Name</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Diagnosis</span>
+                <span class="info-value" th:text="${diagnosis}">Diagnosis</span>
+            </div>
+            <div class="section-title">Prescribed Medications</div>
+            <div th:utext="${prescriptionHtml}">Prescription content goes here</div>
+        </div>
+        <div class="footer">
+            <p>This is a system-generated prescription. Please consult your doctor for any questions.</p>
+            <p>© Hospital Management System</p>
+        </div>
+    </div>
+</body>
+</html>

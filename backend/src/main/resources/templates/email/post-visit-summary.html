@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Post-Visit Summary</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f6f8fb;
+            color: #1f2937;
+            margin: 0;
+            padding: 24px;
+        }
+        .card {
+            max-width: 760px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+        }
+        h1, h2 {
+            margin-top: 0;
+        }
+        .meta {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 20px 0 28px;
+        }
+        .section {
+            margin-top: 28px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+        th, td {
+            border: 1px solid #e5e7eb;
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background: #f9fafb;
+        }
+        .advice {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 12px;
+            padding: 16px;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Post-Visit Summary</h1>
+    <p>Dear <strong th:text="${patientName}">Patient</strong>,</p>
+    <p>Here is the summary of your recent visit with <strong th:text="${doctorName}">Doctor</strong>.</p>
+
+    <div class="meta">
+        <div><strong>Invoice:</strong> <span th:text="${invoiceNumber}">INV-0001</span></div>
+        <div><strong>Payment reference:</strong> <span th:text="${paymentReference}">TXN-0001</span></div>
+    </div>
+
+    <div class="section">
+        <h2>Billing Summary</h2>
+        <div th:utext="${invoiceHtml}">
+            Invoice details will appear here.
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Medication Summary</h2>
+        <div th:utext="${prescriptionHtml}">
+            Prescription details will appear here.
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Doctor Advice</h2>
+        <div class="advice" th:text="${adviceSummary}">
+            Advice will appear here.
+        </div>
+    </div>
+</div>
+</body>
+</html>

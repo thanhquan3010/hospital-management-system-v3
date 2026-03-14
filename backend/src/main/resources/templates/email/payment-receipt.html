@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; background: #f0f2f5; }
+        .container { max-width: 600px; margin: 30px auto; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+        .header { background: linear-gradient(135deg, #52c41a, #73d13d); color: #fff; padding: 30px; text-align: center; }
+        .header h1 { margin: 0; font-size: 22px; }
+        .header p { margin: 8px 0 0; opacity: 0.9; font-size: 14px; }
+        .body { padding: 30px; }
+        .info-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+        .info-label { color: #8c8c8c; font-size: 13px; }
+        .info-value { color: #262626; font-weight: 600; font-size: 14px; }
+        .amount-box { background: #f6ffed; border: 2px solid #b7eb8f; border-radius: 8px; padding: 20px; text-align: center; margin: 20px 0; }
+        .amount-box .amount { font-size: 32px; font-weight: 700; color: #52c41a; }
+        .footer { background: #fafafa; padding: 20px 30px; text-align: center; color: #8c8c8c; font-size: 12px; border-top: 1px solid #f0f0f0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💰 Payment Receipt</h1>
+            <p>Hospital Management System</p>
+        </div>
+        <div class="body">
+            <p>Dear <strong th:text="${patientName}">Patient</strong>,</p>
+            <p>Your payment has been successfully processed. Here is your receipt:</p>
+
+            <div class="amount-box">
+                <p style="margin: 0 0 4px; font-size: 12px; color: #8c8c8c;">Amount Paid</p>
+                <div class="amount" th:text="'$' + ${amount}">$150.00</div>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Invoice Number</span>
+                <span class="info-value" th:text="${invoiceNumber}">INV-20260315</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Payment Method</span>
+                <span class="info-value" th:text="${paymentMethod}">Online</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Transaction Reference</span>
+                <span class="info-value" th:text="${transactionRef}">TXN-ABC123</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Date &amp; Time</span>
+                <span class="info-value" th:text="${paidAt}">March 15, 2026 10:30</span>
+            </div>
+
+            <p style="color: #595959; font-size: 13px; margin-top: 20px;">This is your official payment receipt. Please keep it for your records.</p>
+        </div>
+        <div class="footer">
+            <p>For billing inquiries, please contact our finance department.</p>
+            <p>© Hospital Management System</p>
+        </div>
+    </div>
+</body>
+</html>

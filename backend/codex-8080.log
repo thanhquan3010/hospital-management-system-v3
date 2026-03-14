@@ -1,0 +1,1605 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< com.hospital:backend >------------------------
+[INFO] Building backend 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.4.3:run (default-cli) > test-compile @ backend >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ backend ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] Copying 15 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ backend ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ backend ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ backend ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] <<< spring-boot:3.4.3:run (default-cli) < test-compile @ backend <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.4.3:run (default-cli) @ backend ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.3)
+
+2026-03-13T22:45:01.350+07:00  INFO 29548 --- [backend] [           main] com.hospital.BackendApplication          : Starting BackendApplication using Java 21.0.10 with PID 29548 (D:\projects\hospital-management-system-v3\backend\target\classes started by NITRO in D:\projects\hospital-management-system-v3\backend)
+2026-03-13T22:45:01.353+07:00  INFO 29548 --- [backend] [           main] com.hospital.BackendApplication          : No active profile set, falling back to 1 default profile: "default"
+2026-03-13T22:45:02.346+07:00  INFO 29548 --- [backend] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-13T22:45:02.539+07:00  INFO 29548 --- [backend] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 183 ms. Found 50 JPA repository interfaces.
+2026-03-13T22:45:03.342+07:00  INFO 29548 --- [backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-03-13T22:45:03.368+07:00  INFO 29548 --- [backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-13T22:45:03.368+07:00  INFO 29548 --- [backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.36]
+2026-03-13T22:45:03.472+07:00  INFO 29548 --- [backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-03-13T22:45:03.473+07:00  INFO 29548 --- [backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2069 ms
+2026-03-13T22:45:03.718+07:00  INFO 29548 --- [backend] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-03-13T22:45:03.820+07:00  INFO 29548 --- [backend] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.8.Final
+2026-03-13T22:45:03.873+07:00  INFO 29548 --- [backend] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-03-13T22:45:04.272+07:00  INFO 29548 --- [backend] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-13T22:45:04.320+07:00  INFO 29548 --- [backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-13T22:45:04.609+07:00  INFO 29548 --- [backend] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:hms_v3 user=SA
+2026-03-13T22:45:04.613+07:00  INFO 29548 --- [backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-13T22:45:04.655+07:00  WARN 29548 --- [backend] [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-03-13T22:45:04.684+07:00  INFO 29548 --- [backend] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-13T22:45:07.382+07:00  INFO 29548 --- [backend] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: 
+    create table allergies (
+        id bigint generated by default as identity,
+        allergen varchar(255) not null,
+        created_at timestamp(6),
+        notes varchar(255),
+        severity enum ('LIFE_THREATENING','MILD','MODERATE','SEVERE') not null,
+        patient_profile_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table appointment_slots (
+        id bigint generated by default as identity,
+        booked_count integer not null,
+        quota integer not null,
+        slot_end time(6) not null,
+        slot_start time(6) not null,
+        status enum ('AVAILABLE','CLOSED','FULL') not null,
+        doctor_schedule_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table appointments (
+        id bigint generated by default as identity,
+        appointment_date date not null,
+        booking_code varchar(255) not null,
+        created_at timestamp(6),
+        payment_status enum ('PAID','PAYMENT_FAILED','PAY_AT_COUNTER','PENDING_PAYMENT','PROCESSING','REFUNDED') not null,
+        reason varchar(255),
+        status enum ('CANCELLED','CHECKED_IN','COMPLETED','CONFIRMED','NO_SHOW','PAID','PENDING') not null,
+        department_id bigint not null,
+        doctor_id bigint not null,
+        facility_id bigint,
+        patient_profile_id bigint not null,
+        slot_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table audit_logs (
+        id bigint generated by default as identity,
+        action varchar(255) not null,
+        created_at timestamp(6),
+        details TEXT,
+        entity_id bigint,
+        entity_name varchar(255) not null,
+        user_id bigint,
+        username varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table check_ins (
+        id bigint generated by default as identity,
+        checked_in_at timestamp(6) not null,
+        checked_in_by bigint,
+        note varchar(255),
+        appointment_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table departments (
+        id bigint generated by default as identity,
+        description varchar(255),
+        is_active boolean not null,
+        name varchar(255) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table doctor_schedules (
+        id bigint generated by default as identity,
+        end_time time(6) not null,
+        is_active boolean not null,
+        max_patients integer not null,
+        start_time time(6) not null,
+        work_date date not null,
+        doctor_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table doctors (
+        id bigint generated by default as identity,
+        avatar_url varchar(255),
+        full_name varchar(255) not null,
+        specialty varchar(255),
+        status enum ('ACTIVE','INACTIVE','ON_LEAVE') not null,
+        title varchar(255),
+        department_id bigint not null,
+        facility_id bigint,
+        user_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table drug_interactions (
+        id bigint generated by default as identity,
+        description varchar(1000) not null,
+        drug1name varchar(255) not null,
+        drug2name varchar(255) not null,
+        severity varchar(255) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table facilities (
+        id bigint generated by default as identity,
+        address varchar(255) not null,
+        contact_phone varchar(255),
+        email varchar(255),
+        name varchar(255) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table file_metadata (
+        id bigint generated by default as identity,
+        content_type varchar(255) not null,
+        original_name varchar(255) not null,
+        size bigint,
+        stored_name varchar(255) not null,
+        uploaded_at timestamp(6),
+        uploaded_by varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table health_contents (
+        id bigint generated by default as identity,
+        body TEXT not null,
+        category enum ('ARTICLE','FAQ','GUIDE','TIP','VIDEO') not null,
+        created_at timestamp(6),
+        image_url varchar(255),
+        is_published boolean not null,
+        summary varchar(1000) not null,
+        tags varchar(255),
+        title varchar(255) not null,
+        updated_at timestamp(6),
+        view_count integer not null,
+        author_id bigint not null,
+        department_id bigint,
+        primary key (id)
+    )
+Hibernate: 
+    create table hr_credentials (
+        id bigint generated by default as identity,
+        created_at timestamp(6),
+        credential_number varchar(255) not null,
+        credential_type varchar(255) not null,
+        expiry_date date not null,
+        issued_at date,
+        issuing_authority varchar(255),
+        notes varchar(1000),
+        staff_profile_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table hr_leave_requests (
+        id bigint generated by default as identity,
+        created_at timestamp(6),
+        end_date date not null,
+        leave_type varchar(255) not null,
+        reason varchar(1000) not null,
+        review_notes varchar(1000),
+        reviewed_at timestamp(6),
+        start_date date not null,
+        status enum ('APPROVED','CANCELLED','REJECTED','REQUESTED') not null,
+        reviewed_by_user_id bigint,
+        staff_profile_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table hr_shift_assignments (
+        id bigint generated by default as identity,
+        created_at timestamp(6),
+        notes varchar(1000),
+        shift_date date not null,
+        status enum ('CANCELLED','CONFIRMED','PLANNED','SWAP_REQUESTED') not null,
+        assigned_by_user_id bigint,
+        shift_template_id bigint not null,
+        staff_profile_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table hr_shift_templates (
+        id bigint generated by default as identity,
+        end_time time(6) not null,
+        is_active boolean not null,
+        name varchar(255) not null,
+        start_time time(6) not null,
+        department_id bigint,
+        facility_id bigint,
+        primary key (id)
+    )
+Hibernate: 
+    create table hr_staff_profiles (
+        id bigint generated by default as identity,
+        created_at timestamp(6),
+        email varchar(255),
+        full_name varchar(255) not null,
+        is_active boolean not null,
+        phone varchar(255),
+        role_title varchar(255) not null,
+        skills_summary varchar(1000),
+        staff_code varchar(255) not null,
+        training_summary varchar(1000),
+        department_id bigint,
+        facility_id bigint,
+        user_id bigint,
+        primary key (id)
+    )
+Hibernate: 
+    create table ins_claim_denials (
+        id bigint generated by default as identity,
+        created_at timestamp(6),
+        due_at timestamp(6),
+        follow_up_notes varchar(1000),
+        reason_code varchar(255) not null,
+        reason_summary varchar(1000) not null,
+        resolved_at timestamp(6),
+        status enum ('CLOSED','IN_PROGRESS','OPEN','RESUBMITTED') not null,
+        claim_id bigint not null,
+        owner_user_id bigint,
+        primary key (id)
+    )
+Hibernate: 
+    create table ins_claim_lines (
+        id bigint generated by default as identity,
+        amount numeric(38,2) not null,
+        description varchar(255) not null,
+        quantity integer not null,
+        scrub_issues varchar(1000),
+        scrub_passed boolean not null,
+        claim_id bigint not null,
+        invoice_item_id bigint,
+        primary key (id)
+    )
+Hibernate: 
+    create table ins_claims (
+        id bigint generated by default as identity,
+        claim_number varchar(255) not null,
+        created_at timestamp(6),
+        notes varchar(1000),
+        resolved_at timestamp(6),
+        scrub_summary varchar(1000) not null,
+        status enum ('DENIED','DRAFT','READY_TO_SUBMIT','RESOLVED','SCRUB_FAILED','SUBMITTED') not null,
+        submitted_at timestamp(6),
+        total_amount numeric(38,2) not null,
+        created_by_user_id bigint,
+        invoice_id bigint not null,
+        policy_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table ins_eligibility_checks (
+        id bigint generated by default as identity,
+        checked_at timestamp(6),
+        created_at timestamp(6),
+        response_summary varchar(1000) not null,
+        status enum ('ELIGIBLE','INELIGIBLE','PENDING','REQUIRES_REVIEW') not null,
+        appointment_id bigint,
+        checked_by_user_id bigint,
+        invoice_id bigint,
+        policy_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table ins_payers (
+        id bigint generated by default as identity,
+        contact_email varchar(255),
+        contact_phone varchar(255),
+        created_at timestamp(6),
+        is_active boolean not null,
+        name varchar(255) not null,
+        payer_code varchar(255) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table ins_policies (
+        id bigint generated by default as identity,
+        active boolean not null,
+        coverage_end date not null,
+        coverage_start date not null,
+        created_at timestamp(6),
+        member_number varchar(255) not null,
+        plan_name varchar(255) not null,
+        policy_number varchar(255) not null,
+        patient_profile_id bigint not null,
+        payer_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table ins_prior_authorizations (
+        id bigint generated by default as identity,
+        created_at timestamp(6),
+        decision_at timestamp(6),
+        expires_at date,
+        justification varchar(1000) not null,
+        notes varchar(1000),
+        requested_service varchar(255) not null,
+        service_type varchar(255) not null,
+        status enum ('APPROVED','DENIED','EXPIRED','REQUESTED','SUBMITTED') not null,
+        submitted_at timestamp(6),
+        appointment_id bigint,
+        invoice_id bigint,
+        patient_profile_id bigint not null,
+        policy_id bigint,
+        prescription_id bigint,
+        requested_by_user_id bigint,
+        reviewed_by_user_id bigint,
+        primary key (id)
+    )
+Hibernate: 
+    create table inv_assets (
+        id bigint generated by default as identity,
+        asset_tag varchar(255) not null,
+        created_at timestamp(6),
+        last_maintenance_at timestamp(6),
+        name varchar(255) not null,
+        next_maintenance_date date,
+        notes varchar(1000),
+        serial_number varchar(255),
+        status enum ('ACTIVE','IN_MAINTENANCE','RETIRED') not null,
+        department_id bigint,
+        facility_id bigint,
+        vendor_id bigint,
+        primary key (id)
+    )
+Hibernate: 
+    create table inv_categories (
+        id bigint generated by default as identity,
+        description varchar(255),
+        is_active boolean not null,
+        name varchar(255) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table inv_items (
+        id bigint generated by default as identity,
+        created_at timestamp(6),
+        description varchar(255),
+        is_active boolean not null,
+        name varchar(255) not null,
+        reorder_point integer not null,
+        sku varchar(255) not null,
+        unit varchar(255) not null,
+        category_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table inv_maintenance_schedules (
+        id bigint generated by default as identity,
+        completed_at timestamp(6),
+        created_at timestamp(6),
+        due_date date not null,
+        notes varchar(1000),
+        status enum ('COMPLETED','OVERDUE','SCHEDULED') not null,
+        asset_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table inv_purchase_orders (
+        id bigint generated by default as identity,
+        created_at timestamp(6),
+        expected_at date,
+        notes varchar(1000),
+        po_number varchar(255) not null,
+        quantity_ordered integer not null,
+        quantity_received integer not null,
+        received_at timestamp(6),
+        status enum ('CANCELLED','DRAFT','ISSUED','PARTIALLY_RECEIVED','RECEIVED') not null,
+        unit_cost numeric(38,2) not null,
+        created_by_user_id bigint,
+        facility_id bigint,
+        item_id bigint not null,
+        received_by_user_id bigint,
+        vendor_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table inv_requisitions (
+        id bigint generated by default as identity,
+        created_at timestamp(6),
+        needed_by date,
+        notes varchar(1000),
+        quantity_approved integer,
+        quantity_requested integer not null,
+        reason varchar(1000) not null,
+        reviewed_at timestamp(6),
+        status enum ('APPROVED','FULFILLED','REJECTED','REQUESTED') not null,
+        department_id bigint,
+        facility_id bigint,
+        item_id bigint not null,
+        requested_by_user_id bigint,
+        reviewed_by_user_id bigint,
+        primary key (id)
+    )
+Hibernate: 
+    create table inv_stock_lots (
+        id bigint generated by default as identity,
+        batch_number varchar(255) not null,
+        created_at timestamp(6),
+        expiry_date date,
+        quantity_on_hand integer not null,
+        updated_at timestamp(6),
+        facility_id bigint,
+        item_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table inv_stock_movements (
+        id bigint generated by default as identity,
+        created_at timestamp(6),
+        movement_type enum ('ADJUSTMENT','ISSUE','PURCHASE_ORDER_RECEIPT','RECEIPT','REQUISITION_FULFILLMENT') not null,
+        notes varchar(255),
+        quantity_change integer not null,
+        resulting_quantity_on_hand integer not null,
+        performed_by_user_id bigint,
+        stock_lot_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table inv_vendors (
+        id bigint generated by default as identity,
+        contact_email varchar(255),
+        contact_name varchar(255),
+        contact_phone varchar(255),
+        created_at timestamp(6),
+        is_active boolean not null,
+        name varchar(255) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table invoice_items (
+        id bigint generated by default as identity,
+        amount numeric(38,2) not null,
+        description varchar(255) not null,
+        quantity integer not null,
+        unit_price numeric(38,2) not null,
+        invoice_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table invoices (
+        id bigint generated by default as identity,
+        created_at timestamp(6),
+        discount numeric(38,2) not null,
+        invoice_number varchar(255) not null,
+        notes varchar(255),
+        status enum ('CANCELLED','DRAFT','ISSUED','OVERDUE','PAID') not null,
+        subtotal numeric(38,2) not null,
+        tax numeric(38,2) not null,
+        total_amount numeric(38,2) not null,
+        appointment_id bigint,
+        patient_profile_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table lab_results (
+        id bigint generated by default as identity,
+        created_at timestamp(6),
+        is_abnormal boolean not null,
+        notes varchar(255),
+        reference_range varchar(255),
+        result varchar(255) not null,
+        test_category enum ('BLOOD','IMAGING','OTHER','PATHOLOGY','URINE') not null,
+        test_name varchar(255) not null,
+        unit varchar(255),
+        appointment_id bigint,
+        patient_profile_id bigint not null,
+        uploaded_by bigint,
+        primary key (id)
+    )
+Hibernate: 
+    create table loyalty_accounts (
+        id bigint generated by default as identity,
+        created_at timestamp(6),
+        current_tier enum ('BRONZE','GOLD','PLATINUM','SILVER') not null,
+        last_visit_date date,
+        referral_code varchar(255) not null,
+        streak_count integer not null,
+        total_points integer not null,
+        updated_at timestamp(6),
+        user_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table medical_records (
+        id bigint generated by default as identity,
+        created_at timestamp(6),
+        diagnosis varchar(1000),
+        notes varchar(2000),
+        visit_summary varchar(2000) not null,
+        vitals varchar(2000),
+        appointment_id bigint,
+        doctor_id bigint not null,
+        patient_profile_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table medications (
+        id bigint generated by default as identity,
+        description varchar(255),
+        is_active boolean not null,
+        name varchar(255) not null,
+        unit varchar(255) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table messages (
+        id bigint generated by default as identity,
+        appointment_id bigint,
+        content varchar(2000) not null,
+        created_at timestamp(6),
+        is_read boolean not null,
+        receiver_id bigint not null,
+        sender_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table notifications (
+        id bigint generated by default as identity,
+        created_at timestamp(6),
+        is_read boolean not null,
+        message varchar(1000) not null,
+        reference_id bigint,
+        reference_type varchar(255),
+        title varchar(255) not null,
+        type enum ('APPOINTMENT_BOOKED','APPOINTMENT_CANCELLED','APPOINTMENT_CONFIRMED','APPOINTMENT_REMINDER','CREDENTIAL_EXPIRING','LAB_RESULT_ABNORMAL','LAB_RESULT_READY','MEDICAL_RECORD_UPDATED','MESSAGE_RECEIVED','PAYMENT_COMPLETED','PAYMENT_RECEIVED','PRESCRIPTION_READY','QUEUE_CALLED','QUEUE_POSITION_UPDATE','STOCK_LOW_ALERT','SYSTEM_ALERT') not null,
+        user_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table patient_profiles (
+        id bigint generated by default as identity,
+        address varchar(255),
+        avatar_url varchar(255),
+        cccd varchar(255),
+        dob date not null,
+        full_name varchar(255) not null,
+        gender varchar(255) not null,
+        is_self boolean not null,
+        phone varchar(255) not null,
+        relationship_type varchar(255) not null,
+        user_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table payments (
+        id bigint generated by default as identity,
+        amount numeric(38,2) not null,
+        method enum ('AT_COUNTER','BANK_TRANSFER','ONLINE') not null,
+        paid_at timestamp(6),
+        status enum ('PAID','PAYMENT_FAILED','PAY_AT_COUNTER','PENDING_PAYMENT','PROCESSING','REFUNDED') not null,
+        transaction_ref varchar(255),
+        appointment_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table point_transactions (
+        id bigint generated by default as identity,
+        action enum ('APPOINTMENT_COMPLETED','HEALTH_CHECKUP','MANUAL_ADJUSTMENT','REDEEMED','REFERRAL','STREAK_BONUS') not null,
+        created_at timestamp(6),
+        description varchar(255) not null,
+        points integer not null,
+        reference_id bigint,
+        loyalty_account_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table prescription_items (
+        id bigint generated by default as identity,
+        dosage varchar(255) not null,
+        duration_days integer not null,
+        frequency varchar(255) not null,
+        instructions varchar(255),
+        medication_name varchar(255) not null,
+        medication_id bigint not null,
+        prescription_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table prescriptions (
+        id bigint generated by default as identity,
+        created_at timestamp(6),
+        diagnosis varchar(255) not null,
+        email_sent boolean not null,
+        notes varchar(255),
+        appointment_id bigint not null,
+        doctor_id bigint not null,
+        patient_profile_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table queue_tickets (
+        id bigint generated by default as identity,
+        called_at timestamp(6),
+        created_at timestamp(6),
+        estimated_wait_minutes integer,
+        queue_date date not null,
+        queue_number integer not null,
+        served_at timestamp(6),
+        status enum ('CALLED','SERVED','SERVING','SKIPPED','WAITING') not null,
+        appointment_id bigint not null,
+        department_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table ref_document_links (
+        id bigint generated by default as identity,
+        created_at timestamp(6),
+        domain_entity_id bigint not null,
+        domain_type varchar(255) not null,
+        label varchar(255),
+        file_metadata_id bigint not null,
+        linked_by_user_id bigint,
+        primary key (id)
+    )
+Hibernate: 
+    create table rx_dispense_allocations (
+        id bigint generated by default as identity,
+        created_at timestamp(6),
+        quantity_allocated integer not null,
+        dispense_id bigint not null,
+        dispense_item_id bigint not null,
+        inventory_batch_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table rx_dispense_items (
+        id bigint generated by default as identity,
+        dosage varchar(255) not null,
+        duration_days integer not null,
+        frequency varchar(255) not null,
+        instructions varchar(255),
+        medication_name varchar(255) not null,
+        quantity_required integer not null,
+        dispense_id bigint not null,
+        prescription_item_id bigint,
+        primary key (id)
+    )
+Hibernate: 
+    create table rx_dispenses (
+        id bigint generated by default as identity,
+        cancelled_at timestamp(6),
+        created_at timestamp(6),
+        dispensed_at timestamp(6),
+        fulfillment_notes varchar(1000),
+        ready_at timestamp(6),
+        status enum ('CANCELLED','DISPENSED','PENDING_VERIFICATION','READY_FOR_PICKUP','VERIFIED') not null,
+        updated_at timestamp(6),
+        verified_at timestamp(6),
+        prescription_id bigint not null,
+        processed_by_user_id bigint,
+        primary key (id)
+    )
+Hibernate: 
+    create table rx_inventory_batches (
+        id bigint generated by default as identity,
+        batch_number varchar(255) not null,
+        created_at timestamp(6),
+        expiry_date date not null,
+        low_stock_threshold integer not null,
+        quantity_on_hand integer not null,
+        quantity_received integer not null,
+        updated_at timestamp(6),
+        created_by_user_id bigint,
+        facility_id bigint,
+        medication_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table rx_stock_movements (
+        id bigint generated by default as identity,
+        created_at timestamp(6),
+        movement_type enum ('ADJUSTMENT','ALLOCATION','RECEIPT','RETURN','TRANSFER_IN','TRANSFER_OUT') not null,
+        notes varchar(1000),
+        quantity_change integer not null,
+        resulting_quantity_on_hand integer not null,
+        dispense_id bigint,
+        dispense_item_id bigint,
+        inventory_batch_id bigint not null,
+        performed_by_user_id bigint,
+        primary key (id)
+    )
+Hibernate: 
+    create table symptom_checks (
+        id bigint generated by default as identity,
+        age integer not null,
+        body_area varchar(255) not null,
+        created_at timestamp(6),
+        gender varchar(255) not null,
+        notes varchar(1000),
+        symptoms TEXT not null,
+        urgency_result enum ('EMERGENCY','HIGH','LOW','MODERATE') not null,
+        department_id bigint,
+        user_id bigint,
+        primary key (id)
+    )
+Hibernate: 
+    create table telemedicine_sessions (
+        id bigint generated by default as identity,
+        consent_given boolean,
+        created_at timestamp(6),
+        ended_at timestamp(6),
+        notes varchar(1000),
+        scheduled_at timestamp(6) not null,
+        session_url varchar(255) not null,
+        started_at timestamp(6),
+        status enum ('CANCELLED','COMPLETED','IN_PROGRESS','NO_SHOW','SCHEDULED','WAITING') not null,
+        appointment_id bigint not null,
+        doctor_id bigint not null,
+        patient_profile_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table users (
+        id bigint generated by default as identity,
+        created_at timestamp(6),
+        email varchar(255) not null,
+        password_hash varchar(255) not null,
+        role enum ('ADMIN','DOCTOR','PATIENT','STAFF') not null,
+        status enum ('ACTIVE','BANNED','INACTIVE') not null,
+        primary key (id)
+    )
+Hibernate: 
+    alter table if exists appointments 
+       drop constraint if exists UK3q9npuf7n7qq4dy4gokw9kmri
+Hibernate: 
+    alter table if exists appointments 
+       add constraint UK3q9npuf7n7qq4dy4gokw9kmri unique (booking_code)
+Hibernate: 
+    alter table if exists check_ins 
+       drop constraint if exists UKj8d2b014g74k6ri9nrdo07sx9
+Hibernate: 
+    alter table if exists check_ins 
+       add constraint UKj8d2b014g74k6ri9nrdo07sx9 unique (appointment_id)
+Hibernate: 
+    alter table if exists departments 
+       drop constraint if exists UKj6cwks7xecs5jov19ro8ge3qk
+Hibernate: 
+    alter table if exists departments 
+       add constraint UKj6cwks7xecs5jov19ro8ge3qk unique (name)
+Hibernate: 
+    alter table if exists doctors 
+       drop constraint if exists UKt1f6cueqyjwx5ghew9ar1exe3
+Hibernate: 
+    alter table if exists doctors 
+       add constraint UKt1f6cueqyjwx5ghew9ar1exe3 unique (user_id)
+Hibernate: 
+    alter table if exists facilities 
+       drop constraint if exists UK6tm0w2xajnx3l566muxq8apmq
+Hibernate: 
+    alter table if exists facilities 
+       add constraint UK6tm0w2xajnx3l566muxq8apmq unique (name)
+Hibernate: 
+    alter table if exists file_metadata 
+       drop constraint if exists UK2cqf8xb6es3rcpbwmyabis4xw
+Hibernate: 
+    alter table if exists file_metadata 
+       add constraint UK2cqf8xb6es3rcpbwmyabis4xw unique (stored_name)
+Hibernate: 
+    alter table if exists hr_staff_profiles 
+       drop constraint if exists UKselc55vw73v53gp95eyinoku2
+Hibernate: 
+    alter table if exists hr_staff_profiles 
+       add constraint UKselc55vw73v53gp95eyinoku2 unique (staff_code)
+Hibernate: 
+    alter table if exists hr_staff_profiles 
+       drop constraint if exists UKaafry4aoggjt4h01l6vitrngs
+Hibernate: 
+    alter table if exists hr_staff_profiles 
+       add constraint UKaafry4aoggjt4h01l6vitrngs unique (user_id)
+Hibernate: 
+    alter table if exists ins_claims 
+       drop constraint if exists UKo88x3io5h1hcu3jgoetahas90
+Hibernate: 
+    alter table if exists ins_claims 
+       add constraint UKo88x3io5h1hcu3jgoetahas90 unique (claim_number)
+Hibernate: 
+    alter table if exists ins_payers 
+       drop constraint if exists UKtq9i0caod42jstdkdk30oq6g9
+Hibernate: 
+    alter table if exists ins_payers 
+       add constraint UKtq9i0caod42jstdkdk30oq6g9 unique (name)
+Hibernate: 
+    alter table if exists ins_payers 
+       drop constraint if exists UKddmagmeu50d9bbihgct5a0m8i
+Hibernate: 
+    alter table if exists ins_payers 
+       add constraint UKddmagmeu50d9bbihgct5a0m8i unique (payer_code)
+Hibernate: 
+    alter table if exists ins_policies 
+       drop constraint if exists UKmipol6xdlp4fad27tqvl5ev0
+Hibernate: 
+    alter table if exists ins_policies 
+       add constraint UKmipol6xdlp4fad27tqvl5ev0 unique (policy_number)
+Hibernate: 
+    alter table if exists inv_assets 
+       drop constraint if exists UKrjgdhbyylqnbwlp2lmafcfypm
+Hibernate: 
+    alter table if exists inv_assets 
+       add constraint UKrjgdhbyylqnbwlp2lmafcfypm unique (asset_tag)
+Hibernate: 
+    alter table if exists inv_categories 
+       drop constraint if exists UK6ctlgmfyex858gay7egkwbw19
+Hibernate: 
+    alter table if exists inv_categories 
+       add constraint UK6ctlgmfyex858gay7egkwbw19 unique (name)
+Hibernate: 
+    alter table if exists inv_items 
+       drop constraint if exists UKr1wmnqdo21m7ggov8xglebxo5
+Hibernate: 
+    alter table if exists inv_items 
+       add constraint UKr1wmnqdo21m7ggov8xglebxo5 unique (sku)
+Hibernate: 
+    alter table if exists inv_purchase_orders 
+       drop constraint if exists UKlaepxlmjq6logvuhjni4a94u6
+Hibernate: 
+    alter table if exists inv_purchase_orders 
+       add constraint UKlaepxlmjq6logvuhjni4a94u6 unique (po_number)
+Hibernate: 
+    alter table if exists inv_vendors 
+       drop constraint if exists UKc3jfgyvujudnwigi9sr4qisnu
+Hibernate: 
+    alter table if exists inv_vendors 
+       add constraint UKc3jfgyvujudnwigi9sr4qisnu unique (name)
+Hibernate: 
+    alter table if exists invoices 
+       drop constraint if exists UKl1x55mfsay7co0r3m9ynvipd5
+Hibernate: 
+    alter table if exists invoices 
+       add constraint UKl1x55mfsay7co0r3m9ynvipd5 unique (invoice_number)
+Hibernate: 
+    alter table if exists loyalty_accounts 
+       drop constraint if exists UKlyvwcfv9p8h25ep73nwbqdgqp
+Hibernate: 
+    alter table if exists loyalty_accounts 
+       add constraint UKlyvwcfv9p8h25ep73nwbqdgqp unique (referral_code)
+Hibernate: 
+    alter table if exists loyalty_accounts 
+       drop constraint if exists UK4wqbkj2bqwb32a94bdqcsbvgp
+Hibernate: 
+    alter table if exists loyalty_accounts 
+       add constraint UK4wqbkj2bqwb32a94bdqcsbvgp unique (user_id)
+Hibernate: 
+    alter table if exists payments 
+       drop constraint if exists UK2kxb37oip0md9ggekjbjmana4
+Hibernate: 
+    alter table if exists payments 
+       add constraint UK2kxb37oip0md9ggekjbjmana4 unique (appointment_id)
+Hibernate: 
+    alter table if exists prescriptions 
+       drop constraint if exists UKr0yn695qg51gn0iskc8p0h2ii
+Hibernate: 
+    alter table if exists prescriptions 
+       add constraint UKr0yn695qg51gn0iskc8p0h2ii unique (appointment_id)
+Hibernate: 
+    alter table if exists rx_dispenses 
+       drop constraint if exists UKjgwmhplkmb99sw4l8ro90hsw1
+Hibernate: 
+    alter table if exists rx_dispenses 
+       add constraint UKjgwmhplkmb99sw4l8ro90hsw1 unique (prescription_id)
+Hibernate: 
+    alter table if exists telemedicine_sessions 
+       drop constraint if exists UK7m2d4u23x87mmmg639jv563mv
+Hibernate: 
+    alter table if exists telemedicine_sessions 
+       add constraint UK7m2d4u23x87mmmg639jv563mv unique (session_url)
+Hibernate: 
+    alter table if exists users 
+       drop constraint if exists UK6dotkott2kjsp8vw4d0m25fb7
+Hibernate: 
+    alter table if exists users 
+       add constraint UK6dotkott2kjsp8vw4d0m25fb7 unique (email)
+Hibernate: 
+    alter table if exists allergies 
+       add constraint FKkyial1a3ynxatlcwsm7xdx0s 
+       foreign key (patient_profile_id) 
+       references patient_profiles
+Hibernate: 
+    alter table if exists appointment_slots 
+       add constraint FKrcbv3nt9vwfenhlhn3xs1n5rq 
+       foreign key (doctor_schedule_id) 
+       references doctor_schedules
+Hibernate: 
+    alter table if exists appointments 
+       add constraint FK7s6sk12lb7298bm0j92j4cdgg 
+       foreign key (department_id) 
+       references departments
+Hibernate: 
+    alter table if exists appointments 
+       add constraint FKmujeo4tymoo98cmf7uj3vsv76 
+       foreign key (doctor_id) 
+       references doctors
+Hibernate: 
+    alter table if exists appointments 
+       add constraint FKeky0q40sp61iolhm5c129o8ti 
+       foreign key (facility_id) 
+       references facilities
+Hibernate: 
+    alter table if exists appointments 
+       add constraint FKqx253hq86d4bk773wiiye6jic 
+       foreign key (patient_profile_id) 
+       references patient_profiles
+Hibernate: 
+    alter table if exists appointments 
+       add constraint FKmyaw0q6vm88nedh13msfjtvry 
+       foreign key (slot_id) 
+       references appointment_slots
+Hibernate: 
+    alter table if exists check_ins 
+       add constraint FKqt7jg0qmk7ut5hfyu7nqgoaax 
+       foreign key (appointment_id) 
+       references appointments
+Hibernate: 
+    alter table if exists doctor_schedules 
+       add constraint FKqptts4sun4tpv6elafrnrfeup 
+       foreign key (doctor_id) 
+       references doctors
+Hibernate: 
+    alter table if exists doctors 
+       add constraint FKl2mro81neln9topymd898urh1 
+       foreign key (department_id) 
+       references departments
+Hibernate: 
+    alter table if exists doctors 
+       add constraint FKm5r4md9thhnrsktdsrdqtlt4r 
+       foreign key (facility_id) 
+       references facilities
+Hibernate: 
+    alter table if exists doctors 
+       add constraint FKe9pf5qtxxkdyrwibaevo9frtk 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists health_contents 
+       add constraint FK7shhlvf8b40x7v99kt5gjh1a5 
+       foreign key (author_id) 
+       references doctors
+Hibernate: 
+    alter table if exists health_contents 
+       add constraint FKqowhhmos05k756qq6glfegglg 
+       foreign key (department_id) 
+       references departments
+Hibernate: 
+    alter table if exists hr_credentials 
+       add constraint FKocq5cm1q77modvcp2mh5cb997 
+       foreign key (staff_profile_id) 
+       references hr_staff_profiles
+Hibernate: 
+    alter table if exists hr_leave_requests 
+       add constraint FKte2weip2osphekxiak631toy0 
+       foreign key (reviewed_by_user_id) 
+       references users
+Hibernate: 
+    alter table if exists hr_leave_requests 
+       add constraint FKqhx5g1o7m62q6fchsydeiyggw 
+       foreign key (staff_profile_id) 
+       references hr_staff_profiles
+Hibernate: 
+    alter table if exists hr_shift_assignments 
+       add constraint FK2vm6mn6604btl0vaqxmajm9mg 
+       foreign key (assigned_by_user_id) 
+       references users
+Hibernate: 
+    alter table if exists hr_shift_assignments 
+       add constraint FKr407wmv4x3yuqwijl4j074f93 
+       foreign key (shift_template_id) 
+       references hr_shift_templates
+Hibernate: 
+    alter table if exists hr_shift_assignments 
+       add constraint FKo7sgg9n53a070oxhuxfesg5a8 
+       foreign key (staff_profile_id) 
+       references hr_staff_profiles
+Hibernate: 
+    alter table if exists hr_shift_templates 
+       add constraint FKain0inf8pkqav3qaxajmxj4nr 
+       foreign key (department_id) 
+       references departments
+Hibernate: 
+    alter table if exists hr_shift_templates 
+       add constraint FKdk4q2u75rdqaue8ts0c13obkw 
+       foreign key (facility_id) 
+       references facilities
+Hibernate: 
+    alter table if exists hr_staff_profiles 
+       add constraint FKrpcsnh0dcy7e99w1i3501l4jx 
+       foreign key (department_id) 
+       references departments
+Hibernate: 
+    alter table if exists hr_staff_profiles 
+       add constraint FKggd05t6gc3g2vsayj8k31sx4y 
+       foreign key (facility_id) 
+       references facilities
+Hibernate: 
+    alter table if exists hr_staff_profiles 
+       add constraint FK7gp46f2l0pek33fd84haovqy8 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists ins_claim_denials 
+       add constraint FK4nkpb2mg37fwnfej0rsxs2tdw 
+       foreign key (claim_id) 
+       references ins_claims
+Hibernate: 
+    alter table if exists ins_claim_denials 
+       add constraint FK3o5eb3b592hhjrvi8fq50wnac 
+       foreign key (owner_user_id) 
+       references users
+Hibernate: 
+    alter table if exists ins_claim_lines 
+       add constraint FK6c13mftjfkkqhtfu3vaev8vu8 
+       foreign key (claim_id) 
+       references ins_claims
+Hibernate: 
+    alter table if exists ins_claim_lines 
+       add constraint FKsgl3n7hf6aexea8gehv1ai0qq 
+       foreign key (invoice_item_id) 
+       references invoice_items
+Hibernate: 
+    alter table if exists ins_claims 
+       add constraint FK9icg4gd180o258ismpe3fljjc 
+       foreign key (created_by_user_id) 
+       references users
+Hibernate: 
+    alter table if exists ins_claims 
+       add constraint FKab6m3bseegrb8rtak1om61bsi 
+       foreign key (invoice_id) 
+       references invoices
+Hibernate: 
+    alter table if exists ins_claims 
+       add constraint FKgwukr3yaiwd0dn310efewsp62 
+       foreign key (policy_id) 
+       references ins_policies
+Hibernate: 
+    alter table if exists ins_eligibility_checks 
+       add constraint FKjv3c5pgxikp8melwv78u1q6vy 
+       foreign key (appointment_id) 
+       references appointments
+Hibernate: 
+    alter table if exists ins_eligibility_checks 
+       add constraint FKmro6ivb1kak4jyhhbkg67ta0q 
+       foreign key (checked_by_user_id) 
+       references users
+Hibernate: 
+    alter table if exists ins_eligibility_checks 
+       add constraint FK94h7h9x6suoghr0h6r3rbjmbd 
+       foreign key (invoice_id) 
+       references invoices
+Hibernate: 
+    alter table if exists ins_eligibility_checks 
+       add constraint FK579drapai22gcmodkworpbra9 
+       foreign key (policy_id) 
+       references ins_policies
+Hibernate: 
+    alter table if exists ins_policies 
+       add constraint FKmb2q80ktfkacoc7500gy6njv6 
+       foreign key (patient_profile_id) 
+       references patient_profiles
+Hibernate: 
+    alter table if exists ins_policies 
+       add constraint FKglad3vre1k7losdei3ifeyv9 
+       foreign key (payer_id) 
+       references ins_payers
+Hibernate: 
+    alter table if exists ins_prior_authorizations 
+       add constraint FKayon0gga8ev7e5366rotr5qsd 
+       foreign key (appointment_id) 
+       references appointments
+Hibernate: 
+    alter table if exists ins_prior_authorizations 
+       add constraint FKcldf3ioaj9lquxn9e1bgcynk0 
+       foreign key (invoice_id) 
+       references invoices
+Hibernate: 
+    alter table if exists ins_prior_authorizations 
+       add constraint FKm5wwwdydnbcwgtr4qmept3cn1 
+       foreign key (patient_profile_id) 
+       references patient_profiles
+Hibernate: 
+    alter table if exists ins_prior_authorizations 
+       add constraint FK72rvs4nko82yd3uh9wagvdqyp 
+       foreign key (policy_id) 
+       references ins_policies
+Hibernate: 
+    alter table if exists ins_prior_authorizations 
+       add constraint FK50pac78x92bqwqv406ucvl2ig 
+       foreign key (prescription_id) 
+       references prescriptions
+Hibernate: 
+    alter table if exists ins_prior_authorizations 
+       add constraint FKqm989wmws8kc4qrqqm3816uc 
+       foreign key (requested_by_user_id) 
+       references users
+Hibernate: 
+    alter table if exists ins_prior_authorizations 
+       add constraint FKk33k53wodh4bu8ui71u8cmo8w 
+       foreign key (reviewed_by_user_id) 
+       references users
+Hibernate: 
+    alter table if exists inv_assets 
+       add constraint FK5mc086pixroey4e01ibdlg8wj 
+       foreign key (department_id) 
+       references departments
+Hibernate: 
+    alter table if exists inv_assets 
+       add constraint FKpoisnc7414fsm8v3pndcq0g8j 
+       foreign key (facility_id) 
+       references facilities
+Hibernate: 
+    alter table if exists inv_assets 
+       add constraint FKd9dqxj4ucdmh7mq9gci8gx503 
+       foreign key (vendor_id) 
+       references inv_vendors
+Hibernate: 
+    alter table if exists inv_items 
+       add constraint FKg5cwfmbxxabt7p3g9cklrdmi 
+       foreign key (category_id) 
+       references inv_categories
+Hibernate: 
+    alter table if exists inv_maintenance_schedules 
+       add constraint FK7ru87c38naip6e6675r0a0ts4 
+       foreign key (asset_id) 
+       references inv_assets
+Hibernate: 
+    alter table if exists inv_purchase_orders 
+       add constraint FKm4u44kbkoxtd8n7si8bohlm5h 
+       foreign key (created_by_user_id) 
+       references users
+Hibernate: 
+    alter table if exists inv_purchase_orders 
+       add constraint FKddbppx2f2sb9coiid19a390y3 
+       foreign key (facility_id) 
+       references facilities
+Hibernate: 
+    alter table if exists inv_purchase_orders 
+       add constraint FK3wty2vwc8qybln1m8dafsgyep 
+       foreign key (item_id) 
+       references inv_items
+Hibernate: 
+    alter table if exists inv_purchase_orders 
+       add constraint FK970pt0axsqt3h07ttjrenugt9 
+       foreign key (received_by_user_id) 
+       references users
+Hibernate: 
+    alter table if exists inv_purchase_orders 
+       add constraint FKh9gbbm2bfhwyvqo9p316kn9e0 
+       foreign key (vendor_id) 
+       references inv_vendors
+Hibernate: 
+    alter table if exists inv_requisitions 
+       add constraint FK88jb9qc5enuaejxbicwm6tg7b 
+       foreign key (department_id) 
+       references departments
+Hibernate: 
+    alter table if exists inv_requisitions 
+       add constraint FK3ier2rw5jwsflfq84r27lnl9x 
+       foreign key (facility_id) 
+       references facilities
+Hibernate: 
+    alter table if exists inv_requisitions 
+       add constraint FKlhr5d085a01jrme81sroybd6y 
+       foreign key (item_id) 
+       references inv_items
+Hibernate: 
+    alter table if exists inv_requisitions 
+       add constraint FK681ag0egqo2w4hvwq2j15074n 
+       foreign key (requested_by_user_id) 
+       references users
+Hibernate: 
+    alter table if exists inv_requisitions 
+       add constraint FK2w7tmo2c33ujj143yv9ll9oyp 
+       foreign key (reviewed_by_user_id) 
+       references users
+Hibernate: 
+    alter table if exists inv_stock_lots 
+       add constraint FK2wqijd3pu5dqnij58awomgj5v 
+       foreign key (facility_id) 
+       references facilities
+Hibernate: 
+    alter table if exists inv_stock_lots 
+       add constraint FK5tmdiug90m8n9eotx6yfwl1rv 
+       foreign key (item_id) 
+       references inv_items
+Hibernate: 
+    alter table if exists inv_stock_movements 
+       add constraint FKl7rtkvyj9scjhgcu1sfwf65kx 
+       foreign key (performed_by_user_id) 
+       references users
+Hibernate: 
+    alter table if exists inv_stock_movements 
+       add constraint FKao1idaefqgsym9072on02xfox 
+       foreign key (stock_lot_id) 
+       references inv_stock_lots
+Hibernate: 
+    alter table if exists invoice_items 
+       add constraint FK46ae0lhu1oqs7cv91fn6y9n7w 
+       foreign key (invoice_id) 
+       references invoices
+Hibernate: 
+    alter table if exists invoices 
+       add constraint FKngg5bc8atao2b9jehl9l8tdsw 
+       foreign key (appointment_id) 
+       references appointments
+Hibernate: 
+    alter table if exists invoices 
+       add constraint FKscv3gaest5ridc5evqelrgq6q 
+       foreign key (patient_profile_id) 
+       references patient_profiles
+Hibernate: 
+    alter table if exists lab_results 
+       add constraint FKeup09xlfgas3rj5onn3nkos7m 
+       foreign key (appointment_id) 
+       references appointments
+Hibernate: 
+    alter table if exists lab_results 
+       add constraint FKljqwb06c6pdtwi4jihslcblxa 
+       foreign key (patient_profile_id) 
+       references patient_profiles
+Hibernate: 
+    alter table if exists lab_results 
+       add constraint FKq5rokf64arjpiucy345xv6qag 
+       foreign key (uploaded_by) 
+       references users
+Hibernate: 
+    alter table if exists loyalty_accounts 
+       add constraint FKc3jfk2sj1t7ewn9un7nkr49m1 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists medical_records 
+       add constraint FKifeec8p5v06rt258odelw8s7j 
+       foreign key (appointment_id) 
+       references appointments
+Hibernate: 
+    alter table if exists medical_records 
+       add constraint FKtny13k9v4o58styd47st3s2l5 
+       foreign key (doctor_id) 
+       references doctors
+Hibernate: 
+    alter table if exists medical_records 
+       add constraint FKce9nflak38ovrfo0679kxwnbt 
+       foreign key (patient_profile_id) 
+       references patient_profiles
+Hibernate: 
+    alter table if exists messages 
+       add constraint FKt05r0b6n0iis8u7dfna4xdh73 
+       foreign key (receiver_id) 
+       references users
+Hibernate: 
+    alter table if exists messages 
+       add constraint FK4ui4nnwntodh6wjvck53dbk9m 
+       foreign key (sender_id) 
+       references users
+Hibernate: 
+    alter table if exists notifications 
+       add constraint FK9y21adhxn0ayjhfocscqox7bh 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists patient_profiles 
+       add constraint FK48bdvcabhgaa1bqphn9jijwn2 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists payments 
+       add constraint FK9a0odew03qao7nlbdsesrux5u 
+       foreign key (appointment_id) 
+       references appointments
+Hibernate: 
+    alter table if exists point_transactions 
+       add constraint FK6lxdw1699mkqbabfs4xwpqts4 
+       foreign key (loyalty_account_id) 
+       references loyalty_accounts
+Hibernate: 
+    alter table if exists prescription_items 
+       add constraint FKedqiiymwh98fpomx841xjuuq7 
+       foreign key (medication_id) 
+       references medications
+Hibernate: 
+    alter table if exists prescription_items 
+       add constraint FK6uh7tdy2lv6sx34u1365acqsf 
+       foreign key (prescription_id) 
+       references prescriptions
+Hibernate: 
+    alter table if exists prescriptions 
+       add constraint FKe2fpvlkkcgcd40k4ufyyju2al 
+       foreign key (appointment_id) 
+       references appointments
+Hibernate: 
+    alter table if exists prescriptions 
+       add constraint FK24chc88e4so7cd6melh11rv6 
+       foreign key (doctor_id) 
+       references doctors
+Hibernate: 
+    alter table if exists prescriptions 
+       add constraint FKthgbqge6fasnoakwvjcujtjfq 
+       foreign key (patient_profile_id) 
+       references patient_profiles
+Hibernate: 
+    alter table if exists queue_tickets 
+       add constraint FK34gfg4i59ydop4fvmaqyiodop 
+       foreign key (appointment_id) 
+       references appointments
+Hibernate: 
+    alter table if exists queue_tickets 
+       add constraint FKo4pvgaqjijac86bg6f8askkwx 
+       foreign key (department_id) 
+       references departments
+Hibernate: 
+    alter table if exists ref_document_links 
+       add constraint FK1247ebwcerhrmhfjjb0jwyv5k 
+       foreign key (file_metadata_id) 
+       references file_metadata
+Hibernate: 
+    alter table if exists ref_document_links 
+       add constraint FK3f6quv9mfb3w47os9nyh1jbh9 
+       foreign key (linked_by_user_id) 
+       references users
+Hibernate: 
+    alter table if exists rx_dispense_allocations 
+       add constraint FKg8bgv9j2oe9d7xoxt1qfech7n 
+       foreign key (dispense_id) 
+       references rx_dispenses
+Hibernate: 
+    alter table if exists rx_dispense_allocations 
+       add constraint FKkrx5s6nfogf6cy6vkh5la9qsc 
+       foreign key (dispense_item_id) 
+       references rx_dispense_items
+Hibernate: 
+    alter table if exists rx_dispense_allocations 
+       add constraint FK8a77yxx7un1kjo5mfs8dm4gpd 
+       foreign key (inventory_batch_id) 
+       references rx_inventory_batches
+Hibernate: 
+    alter table if exists rx_dispense_items 
+       add constraint FK356hrx4e3cehb71dl9h34n04 
+       foreign key (dispense_id) 
+       references rx_dispenses
+Hibernate: 
+    alter table if exists rx_dispense_items 
+       add constraint FKbql71fth7fciexbh60e2h26pk 
+       foreign key (prescription_item_id) 
+       references prescription_items
+Hibernate: 
+    alter table if exists rx_dispenses 
+       add constraint FKo5guojor1keiqmqh1u68qmr5u 
+       foreign key (prescription_id) 
+       references prescriptions
+Hibernate: 
+    alter table if exists rx_dispenses 
+       add constraint FKbeukgn0tdlw81s92en2n9f04e 
+       foreign key (processed_by_user_id) 
+       references users
+Hibernate: 
+    alter table if exists rx_inventory_batches 
+       add constraint FK517mx9kha937eypv64ychtxv9 
+       foreign key (created_by_user_id) 
+       references users
+Hibernate: 
+    alter table if exists rx_inventory_batches 
+       add constraint FKcpo4vtb0f8yww9hdn168w08ds 
+       foreign key (facility_id) 
+       references facilities
+Hibernate: 
+    alter table if exists rx_inventory_batches 
+       add constraint FK1ukfh7msctu448jgbjjf5tu99 
+       foreign key (medication_id) 
+       references medications
+Hibernate: 
+    alter table if exists rx_stock_movements 
+       add constraint FK95m2johl1j19b2agmowi69312 
+       foreign key (dispense_id) 
+       references rx_dispenses
+Hibernate: 
+    alter table if exists rx_stock_movements 
+       add constraint FKmb7y3dvr00bic9bt3v51ee9m5 
+       foreign key (dispense_item_id) 
+       references rx_dispense_items
+Hibernate: 
+    alter table if exists rx_stock_movements 
+       add constraint FK161v09htn2osejbhgk4ovp6ga 
+       foreign key (inventory_batch_id) 
+       references rx_inventory_batches
+Hibernate: 
+    alter table if exists rx_stock_movements 
+       add constraint FKrc2wlq18625d0nj35hwkoloa4 
+       foreign key (performed_by_user_id) 
+       references users
+Hibernate: 
+    alter table if exists symptom_checks 
+       add constraint FK1buwtui6csaqih8dv3r57x5wt 
+       foreign key (department_id) 
+       references departments
+Hibernate: 
+    alter table if exists symptom_checks 
+       add constraint FK28raj20bacvnd0yqbo7a32mtg 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists telemedicine_sessions 
+       add constraint FK76q73ulbbvx61wusl63bntqsw 
+       foreign key (appointment_id) 
+       references appointments
+Hibernate: 
+    alter table if exists telemedicine_sessions 
+       add constraint FK9ed61p74j35f7xoa6gppymfwi 
+       foreign key (doctor_id) 
+       references doctors
+Hibernate: 
+    alter table if exists telemedicine_sessions 
+       add constraint FK5jvvmy4u8uoystl75mjjow40f 
+       foreign key (patient_profile_id) 
+       references patient_profiles
+2026-03-13T22:45:07.674+07:00  INFO 29548 --- [backend] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-13T22:45:08.726+07:00  INFO 29548 --- [backend] [           main] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-03-13T22:45:08.728+07:00  WARN 29548 --- [backend] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-03-13T22:45:08.776+07:00  INFO 29548 --- [backend] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-13T22:45:14.370+07:00  WARN 29548 --- [backend] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-13T22:45:15.421+07:00  INFO 29548 --- [backend] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:hms_v3'
+2026-03-13T22:45:15.555+07:00  INFO 29548 --- [backend] [           main] o.s.m.s.b.SimpleBrokerMessageHandler     : Starting...
+2026-03-13T22:45:15.556+07:00  INFO 29548 --- [backend] [           main] o.s.m.s.b.SimpleBrokerMessageHandler     : BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@6b374f4c]]
+2026-03-13T22:45:15.557+07:00  INFO 29548 --- [backend] [           main] o.s.m.s.b.SimpleBrokerMessageHandler     : Started.
+2026-03-13T22:45:15.598+07:00  INFO 29548 --- [backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-03-13T22:45:15.607+07:00  INFO 29548 --- [backend] [           main] com.hospital.BackendApplication          : Started BackendApplication in 14.797 seconds (process running for 15.229)
+2026-03-13T22:45:45.078+07:00  INFO 29548 --- [backend] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-13T22:45:45.079+07:00  INFO 29548 --- [backend] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-13T22:45:45.080+07:00  INFO 29548 --- [backend] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+Hibernate: 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.email=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    insert 
+    into
+        users
+        (created_at, email, password_hash, role, status, id) 
+    values
+        (?, ?, ?, ?, ?, default)
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.password_hash,
+        u1_0.role,
+        u1_0.status 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.password_hash,
+        u1_0.role,
+        u1_0.status 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        pp1_0.id,
+        pp1_0.address,
+        pp1_0.avatar_url,
+        pp1_0.cccd,
+        pp1_0.dob,
+        pp1_0.full_name,
+        pp1_0.gender,
+        pp1_0.is_self,
+        pp1_0.phone,
+        pp1_0.relationship_type,
+        pp1_0.user_id 
+    from
+        patient_profiles pp1_0 
+    left join
+        users u1_0 
+            on u1_0.id=pp1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.password_hash,
+        u1_0.role,
+        u1_0.status 
+    from
+        users u1_0 
+    where
+        u1_0.id=?
+Hibernate: 
+    insert 
+    into
+        patient_profiles
+        (address, avatar_url, cccd, dob, full_name, gender, is_self, phone, relationship_type, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.password_hash,
+        u1_0.role,
+        u1_0.status 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        pp1_0.id,
+        pp1_0.address,
+        pp1_0.avatar_url,
+        pp1_0.cccd,
+        pp1_0.dob,
+        pp1_0.full_name,
+        pp1_0.gender,
+        pp1_0.is_self,
+        pp1_0.phone,
+        pp1_0.relationship_type,
+        pp1_0.user_id 
+    from
+        patient_profiles pp1_0 
+    left join
+        users u1_0 
+            on u1_0.id=pp1_0.user_id 
+    where
+        u1_0.id=?
+2026-03-13T22:46:15.560+07:00  INFO 29548 --- [backend] [MessageBroker-1] o.s.w.s.c.WebSocketMessageBrokerStats    : WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 0 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(0)-CONNECTED(0)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], sockJsScheduler[pool size = 1, active threads = 1, queued tasks = 0, completed tasks = 0]
+2026-03-13T22:58:18.695+07:00 ERROR 29548 --- [backend] [nio-8080-exec-7] c.hospital.security.AuthEntryPointJwt    : Unauthorized error: Full authentication is required to access this resource
+2026-03-13T22:58:19.259+07:00 ERROR 29548 --- [backend] [nio-8080-exec-8] c.hospital.security.AuthEntryPointJwt    : Unauthorized error: Full authentication is required to access this resource
+2026-03-13T23:16:15.573+07:00  INFO 29548 --- [backend] [MessageBroker-1] o.s.w.s.c.WebSocketMessageBrokerStats    : WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 0 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(0)-CONNECTED(0)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], sockJsScheduler[pool size = 2, active threads = 1, queued tasks = 0, completed tasks = 1]
+2026-03-13T23:46:15.591+07:00  INFO 29548 --- [backend] [MessageBroker-2] o.s.w.s.c.WebSocketMessageBrokerStats    : WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 0 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(0)-CONNECTED(0)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], sockJsScheduler[pool size = 3, active threads = 1, queued tasks = 0, completed tasks = 2]
+2026-03-14T00:16:15.600+07:00  INFO 29548 --- [backend] [MessageBroker-1] o.s.w.s.c.WebSocketMessageBrokerStats    : WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 0 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(0)-CONNECTED(0)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], sockJsScheduler[pool size = 4, active threads = 1, queued tasks = 0, completed tasks = 3]
+2026-03-14T00:46:15.612+07:00  INFO 29548 --- [backend] [MessageBroker-3] o.s.w.s.c.WebSocketMessageBrokerStats    : WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 0 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(0)-CONNECTED(0)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], sockJsScheduler[pool size = 5, active threads = 1, queued tasks = 0, completed tasks = 4]
+2026-03-14T01:16:15.629+07:00  INFO 29548 --- [backend] [MessageBroker-2] o.s.w.s.c.WebSocketMessageBrokerStats    : WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 0 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(0)-CONNECTED(0)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], sockJsScheduler[pool size = 6, active threads = 1, queued tasks = 0, completed tasks = 5]
+2026-03-14T01:46:15.663+07:00  INFO 29548 --- [backend] [MessageBroker-4] o.s.w.s.c.WebSocketMessageBrokerStats    : WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 0 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(0)-CONNECTED(0)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], sockJsScheduler[pool size = 7, active threads = 1, queued tasks = 0, completed tasks = 6]

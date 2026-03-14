@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; background: #f0f2f5; }
+        .container { max-width: 600px; margin: 30px auto; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+        .header { background: linear-gradient(135deg, #1677ff, #4096ff); color: #fff; padding: 30px; text-align: center; }
+        .header h1 { margin: 0; font-size: 22px; }
+        .header p { margin: 8px 0 0; opacity: 0.9; font-size: 14px; }
+        .body { padding: 30px; }
+        .info-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+        .info-label { color: #8c8c8c; font-size: 13px; }
+        .info-value { color: #262626; font-weight: 600; font-size: 14px; }
+        .booking-code { background: #e6f4ff; border: 2px dashed #1677ff; border-radius: 8px; padding: 16px; text-align: center; margin: 20px 0; }
+        .booking-code span { font-size: 24px; font-weight: 700; color: #1677ff; letter-spacing: 2px; }
+        .footer { background: #fafafa; padding: 20px 30px; text-align: center; color: #8c8c8c; font-size: 12px; border-top: 1px solid #f0f0f0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✅ Appointment Confirmed</h1>
+            <p>Hospital Management System</p>
+        </div>
+        <div class="body">
+            <p>Dear <strong th:text="${patientName}">Patient</strong>,</p>
+            <p>Your appointment has been successfully booked. Here are the details:</p>
+
+            <div class="info-row">
+                <span class="info-label">Doctor</span>
+                <span class="info-value" th:text="${doctorName}">Dr. Smith</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Department</span>
+                <span class="info-value" th:text="${department}">Cardiology</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Date</span>
+                <span class="info-value" th:text="${appointmentDate}">March 15, 2026</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Time</span>
+                <span class="info-value" th:text="${timeSlot}">09:00 - 09:30</span>
+            </div>
+
+            <div class="booking-code">
+                <p style="margin: 0 0 4px; font-size: 12px; color: #8c8c8c;">Your Booking Code</p>
+                <span th:text="${bookingCode}">HMS-ABC123</span>
+            </div>
+
+            <p style="color: #595959; font-size: 13px;">Please arrive 15 minutes before your scheduled time. Bring your ID and any relevant medical records.</p>
+        </div>
+        <div class="footer">
+            <p>If you need to reschedule, please log in to your account or contact reception.</p>
+            <p>© Hospital Management System</p>
+        </div>
+    </div>
+</body>
+</html>
